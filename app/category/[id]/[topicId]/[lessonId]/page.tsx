@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import content from "@/data/content.json";
 import CodeBlock from "@/components/CodeBlock";
 
@@ -14,19 +15,8 @@ export default async function LessonPage({
   const topic = category?.topics.find((item) => item.id === topicId);
   const lesson = topic?.lessons.find((item) => item.id === lessonId);
 
-  // Any of the three ids didn't match, so there's no lesson to show
-  if (!lesson) {
-    return (
-      <main>
-        <Link
-          href={`/category/${id}/${topicId}`}
-          className="mb-3 inline-block text-sm font-medium text-sky-700 underline-offset-2 hover:text-sky-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-        >
-          Back
-        </Link>
-        <p>Lesson not found</p>
-      </main>
-    );
+  if (!category || !topic || !lesson) {
+    notFound();
   }
 
   return (

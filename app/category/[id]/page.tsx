@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import content from "@/data/content.json";
 
 // Lists the topics in one category (e.g. /category/languages)
@@ -11,19 +12,8 @@ export default async function CategoryPage({
   const { id } = await params;
   const category = content.find((item) => item.id === id);
 
-  // No category matches the id in the URL
   if (!category) {
-    return (
-      <main>
-        <Link
-          href="/"
-          className="mb-3 inline-block text-sm font-medium text-sky-700 underline-offset-2 hover:text-sky-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500"
-        >
-          Back
-        </Link>
-        <p>Category not found</p>
-      </main>
-    );
+    notFound();
   }
 
   return (
