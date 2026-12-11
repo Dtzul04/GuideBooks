@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import content from "@/data/content.json";
 
 // Lists the lessons in one topic (e.g. /category/languages/javascript)
@@ -12,6 +13,10 @@ export default async function TopicPage({
   const category = content.find((item) => item.id === id);
   const topic = category?.topics.find((item) => item.id === topicId);
 
+  if (!category || !topic) {
+    notFound();
+  }
+
   return (
     <main>
       {/* Back to the category's topic list */}
@@ -22,11 +27,11 @@ export default async function TopicPage({
         Back
       </Link>
       <h1 className="mb-6 text-3xl font-bold tracking-tight text-slate-900 md:text-4xl">
-        {topic?.title}
+        {topic.title}
       </h1>
       {/* One link per lesson, going to /category/[id]/[topicId]/[lessonId] */}
       <ul className="space-y-3">
-        {topic?.lessons.map((lesson) => (
+        {topic.lessons.map((lesson) => (
           <li key={lesson.id}>
             <Link
               href={`/category/${id}/${topicId}/${lesson.id}`}
